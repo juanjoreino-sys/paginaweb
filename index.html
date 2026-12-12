@@ -4,8 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Primera página del súper programador Juanjo</title>
+  <style>
+    :root {
+      --azul: #1a5fb4;
+      --fondo: #f5f7fa;
+      --borde: #d7dce5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #222;
+      background: var(--fondo);
+    }
+    h1 {
+      color: var(--azul);
+      margin-bottom: 24px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--borde);
+      margin-bottom: 20px;
+    }
+    .tab {
+      padding: 10px 18px;
+      border: none;
+      background: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #555;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+    .tab:hover {
+      color: var(--azul);
+    }
+    .tab.activa {
+      color: var(--azul);
+      font-weight: 600;
+      border-bottom-color: var(--azul);
+    }
+    .panel {
+      display: none;
+    }
+    .panel.activo {
+      display: block;
+    }
+    .nota {
+      background: #fff;
+      border-left: 4px solid var(--azul);
+      padding: 16px 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .nota h2 {
+      margin-top: 0;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+  </style>
 </head>
 <body>
   <h1>Primera página del súper programador Juanjo</h1>
+
+  <div class="tabs" role="tablist">
+    <button class="tab activa" role="tab" data-panel="recordatorios">Recordatorios</button>
+    <button class="tab" role="tab" data-panel="apuntes">Apuntes</button>
+    <button class="tab" role="tab" data-panel="recursos">Recursos</button>
+  </div>
+
+  <section id="recordatorios" class="panel activo" role="tabpanel">
+    <div class="nota">
+      <h2>Recordatorios al usar Antigravity o cualquier IA</h2>
+      <ul>
+        <li>Usa Antigravity o cualquier IA como apoyo para aprender y resolver dudas.</li>
+        <li>Explícale bien lo que quieres antes de pedir ayuda.</li>
+        <li>Revisa lo que te propone y pruébalo antes de darlo por bueno.</li>
+        <li>Si algo falla, pásale el error tal cual aparece.</li>
+        <li>Guarda los cambios y súbelos a GitHub para que la web se actualice.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apuntes" class="panel" role="tabpanel">
+    <div class="nota">
+      <h2>Apuntes</h2>
+      <p>Aquí iré anotando lo que aprendo sobre inteligencia artificial.</p>
+    </div>
+  </section>
+
+  <section id="recursos" class="panel" role="tabpanel">
+    <div class="nota">
+      <h2>Recursos</h2>
+      <p>Aquí guardaré enlaces y herramientas que me resulten útiles.</p>
+    </div>
+  </section>
+
+  <script>
+    // Cambia de pestaña al pulsar cada botón
+    const pestañas = document.querySelectorAll('.tab');
+    const paneles = document.querySelectorAll('.panel');
+
+    pestañas.forEach((pestaña) => {
+      pestaña.addEventListener('click', () => {
+        pestañas.forEach((p) => p.classList.remove('activa'));
+        paneles.forEach((panel) => panel.classList.remove('activo'));
+
+        pestaña.classList.add('activa');
+        document.getElementById(pestaña.dataset.panel).classList.add('activo');
+      });
+    });
+  </script>
 </body>
 </html>
